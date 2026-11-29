@@ -18,3 +18,8 @@ jobs:
   ci:
     name: Run ci
     uses: tekartik/ci.dart/.github/workflows/run_ci_flutter_jobs.yml@v1
+    with:
+      # GTK 3, X11 and Xi, installed before the tests, for the native build
+      # hooks that flutter test runs on linux (window_manager >= 0.6.0,
+      # super_native_extensions of super_clipboard 0.10).
+      tekartik-ci-setup: setup_gtk3lib

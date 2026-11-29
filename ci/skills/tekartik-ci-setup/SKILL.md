@@ -84,7 +84,8 @@ under `tekartik/ci.dart/.github/`, which this skill also covers.
   `run_ci_workflow_flutter_all_platform.yml` (flutter), plus
   `run_ci_workflow_flutter_analyze.yml` (analyze after pub get and after
   pub downgrade). A private flutter repository copies
-  `run_ci_workflow_flutter_default.yml` (ubuntu stable only). They call the
+  `run_ci_workflow_flutter_default.yml` (ubuntu stable only, with
+  `tekartik-ci-setup: setup_gtk3lib`). They call the
   reusable workflows `run_ci_dart_jobs.yml` / `run_ci_flutter_jobs.yml`
   (one job per step: pub get, analyze, format, test, build) by the moving
   `@v1` tag. Their triggers: `push` with `branches: ['**']` (not on tag

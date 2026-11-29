@@ -84,12 +84,14 @@ A private repository copies the single
 [`run_ci_workflow_flutter_default.yml`](.github/workflows/run_ci_workflow_flutter_default.yml):
 ubuntu stable only, run ci as separate jobs (pub get, analyze, format, test,
 build: [`run_ci_flutter_jobs.yml`](.github/workflows/run_ci_flutter_jobs.yml)),
-a push on any branch, `workflow_dispatch`, and a monthly schedule (day 28)
-instead of a weekly one. No beta, no windows nor macos, no downgrade
-analyze: every minute of a private repository is billed (a job is rounded up
-to the minute, windows counts about 2x, macos about 10x). While the private
-Actions credit is out, comment its `push` trigger and run it by hand
-(`workflow_dispatch`).
+GTK 3 installed before the tests (`tekartik-ci-setup: setup_gtk3lib`, for
+the native build hooks of `window_manager` >= 0.6.0 and
+`super_native_extensions`), a push on any branch, `workflow_dispatch`, and a
+monthly schedule (day 28) instead of a weekly one. No beta, no windows nor
+macos, no downgrade analyze: every minute of a private repository is billed
+(a job is rounded up to the minute, windows counts about 2x, macos about
+10x). While the private Actions credit is out, comment its `push` trigger and
+run it by hand (`workflow_dispatch`).
 
 ## Reusable CI Actions
 

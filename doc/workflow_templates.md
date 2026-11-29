@@ -71,8 +71,9 @@ stable.
 A private flutter repository copies the
 ci.dart `run_ci_workflow_flutter_default.yml` as it is: ubuntu stable,
 `run_ci_flutter_jobs.yml` (pub get, analyze, format, test, build as separate
-jobs), a monthly schedule (day 28), a concurrency group cancelling an older
-run of the same ref. The split costs more billed minutes than one job (each
+jobs), GTK 3 installed before the tests (`tekartik-ci-setup:
+setup_gtk3lib`), a monthly schedule (day 28), a concurrency group
+cancelling an older run of the same ref. The split costs more billed minutes than one job (each
 job is rounded up to the minute) but gives one status per step; while the
 private Actions credit is out, its `push` trigger is commented and it runs by
 hand (`workflow_dispatch`). The one job `private_flutter.yml` below is the
