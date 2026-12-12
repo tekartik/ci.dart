@@ -39,5 +39,5 @@ runs:
         cache-key-prefix: ${{ inputs.cache-key-prefix }}
     - name: Run ci
       shell: bash
-      run: dart run dev_build:run_ci@ --recursive
+      run: dart run dev_build:run_ci@ --skip-flutter --recursive
 

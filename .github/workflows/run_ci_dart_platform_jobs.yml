@@ -19,6 +19,10 @@
 #   ubuntu. None for now (run_ci only builds for the web), the place for the
 #   desktop builds.
 #
+# Dart only (no flutter sdk): run_ci runs with --skip-flutter (dev_build
+# 1.2.3), the flutter packages and every package of a pub workspace holding
+# one (a workspace has a single resolution) are skipped.
+#
 # A new run of the calling workflow on the same ref cancels the older one.
 name: Run CI dart platform jobs
 on:
@@ -64,8 +68,8 @@ jobs:
         with:
           sdk: ${{ inputs.sdk }}
       - run: dart --version
-      - run: dart run dev_build:run_ci@ --pub-get --recursive
-      - run: dart run dev_build:run_ci@ --vm-test --no-pub-get --recursive
+      - run: dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
+      - run: dart run dev_build:run_ci@ --vm-test --no-pub-get --skip-flutter --recursive
 
   build:
     name: Build (no web)
@@ -77,6 +81,6 @@ jobs:
         with:
           sdk: ${{ inputs.sdk }}
       - run: dart --version
-      - run: dart run dev_build:run_ci@ --pub-get --recursive
+      - run: dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
       # The web build is done on ubuntu, no webdev needed.
-      - run: dart run dev_build:run_ci@ --build --no-web-build --no-pub-get --recursive
+      - run: dart run dev_build:run_ci@ --build --no-web-build --no-pub-get --skip-flutter --recursive

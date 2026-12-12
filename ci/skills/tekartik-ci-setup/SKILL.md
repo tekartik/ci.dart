@@ -98,7 +98,8 @@ under `tekartik/ci.dart/.github/`, which this skill also covers.
   jobs workflow has no such input: add a step in your own workflow.
 * Older composite actions, still working:
   `tekartik/ci.dart/.github/actions/run_ci_dart@v1` (checkout, Dart SDK,
-  `dart run dev_build:run_ci@ --recursive`), `.../run_ci_flutter@v1`,
+  `dart run dev_build:run_ci@ --skip-flutter --recursive`),
+  `.../run_ci_flutter@v1`,
   `.../run_ci_flutter_analyze@v1` (pub downgrade + analyze, then pub upgrade
   + analyze), and `.../setup_ci_dart@v1`, `.../setup_ci_flutter@v1`,
   `.../run_ci_no_setup@v1`, `.../setup_ci_dart_latest@v1`,

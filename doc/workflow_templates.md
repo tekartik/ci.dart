@@ -171,7 +171,7 @@ jobs:
           restore-keys: |
             dart-pub-${{ runner.os }}-${{ runner.arch }}-${{ inputs.sdk }}-
       - run: dart --version
-      - run: dart run dev_build:run_ci@ --recursive
+      - run: dart run dev_build:run_ci@ --skip-flutter --recursive
 ```
 
 The private caller then becomes:

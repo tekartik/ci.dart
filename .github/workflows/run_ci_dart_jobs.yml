@@ -17,6 +17,10 @@
 # cache scoped to the current run, the other jobs restore it (running pub get
 # again if the cache entry was evicted) and run with --no-pub-get.
 #
+# Dart only (no flutter sdk): run_ci runs with --skip-flutter (dev_build
+# 1.2.3), the flutter packages and every package of a pub workspace holding
+# one (a workspace has a single resolution) are skipped.
+#
 # A new run of the calling workflow on the same ref cancels the older one.
 #
 # Dart setup is dart-lang/setup-dart, not tekartik/ci.dart setup_ci_dart@v1,
@@ -73,7 +77,7 @@ jobs:
         with:
           sdk: ${{ inputs.sdk }}
       - run: dart --version
-      - run: dart run dev_build:run_ci@ --pub-get --recursive
+      - run: dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
       - name: Save pub get result
         uses: actions/cache/save@v6
         with:
@@ -100,8 +104,8 @@ jobs:
         if: steps.pub_result.outputs.cache-hit != 'true'
         run: |
           echo "::notice::Pub get result not found in cache (evicted), running pub get again"
-          dart run dev_build:run_ci@ --pub-get --recursive
-      - run: dart run dev_build:run_ci@ --analyze --no-pub-get --recursive
+          dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
+      - run: dart run dev_build:run_ci@ --analyze --no-pub-get --skip-flutter --recursive
 
   format:
     name: Format
@@ -123,8 +127,8 @@ jobs:
         if: steps.pub_result.outputs.cache-hit != 'true'
         run: |
           echo "::notice::Pub get result not found in cache (evicted), running pub get again"
-          dart run dev_build:run_ci@ --pub-get --recursive
-      - run: dart run dev_build:run_ci@ --format --no-pub-get --recursive
+          dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
+      - run: dart run dev_build:run_ci@ --format --no-pub-get --skip-flutter --recursive
 
   test:
     name: Test
@@ -146,8 +150,8 @@ jobs:
         if: steps.pub_result.outputs.cache-hit != 'true'
         run: |
           echo "::notice::Pub get result not found in cache (evicted), running pub get again"
-          dart run dev_build:run_ci@ --pub-get --recursive
-      - run: dart run dev_build:run_ci@ --test --no-pub-get --recursive
+          dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
+      - run: dart run dev_build:run_ci@ --test --no-pub-get --skip-flutter --recursive
 
   build:
     name: Build
@@ -169,5 +173,5 @@ jobs:
         if: steps.pub_result.outputs.cache-hit != 'true'
         run: |
           echo "::notice::Pub get result not found in cache (evicted), running pub get again"
-          dart run dev_build:run_ci@ --pub-get --recursive
-      - run: dart run dev_build:run_ci@ --build --no-pub-get --recursive
+          dart run dev_build:run_ci@ --pub-get --skip-flutter --recursive
+      - run: dart run dev_build:run_ci@ --build --no-pub-get --skip-flutter --recursive

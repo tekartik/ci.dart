@@ -16,7 +16,12 @@ of the repository, and remove its older CI workflows (an action based
 
 Both run `dart run dev_build:run_ci@ ... --recursive`, so every package of
 the repository is covered (exclude a folder with a
-`dev_build_run_ci_config.yaml`). Triggers: a push on any branch (not on
+`dev_build_run_ci_config.yaml`). The dart jobs have no flutter sdk and pass
+`--skip-flutter`: a flutter package, and every package of a pub workspace
+holding one (its dart members included, a workspace has a single
+resolution), is skipped there, only analyzed by the flutter analyze
+workflow; a repository with flutter packages to test takes the flutter pair
+below. Triggers: a push on any branch (not on
 tags, not on doc only changes), `workflow_dispatch`, every sunday. The
 reusable workflows own the per job timeout (30 minutes) and a concurrency
 group cancelling an older run of the same ref.
@@ -139,7 +144,8 @@ The `run_ci_dart` action:
 
 - Checks out the repository
 - Sets up the Dart SDK for the specified channel/version (`stable`, `beta`, `dev`, or a specific version like `3.24.x`)
-- Runs `dart run dev_build:run_ci@ --recursive` (latest `dev_build` from pub.dev, no global activation)
+- Runs `dart run dev_build:run_ci@ --skip-flutter --recursive` (latest `dev_build` from pub.dev, no global activation;
+  the flutter packages and the pub workspaces holding one are skipped)
 
 Optional inputs:
 
