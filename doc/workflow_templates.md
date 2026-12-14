@@ -24,7 +24,10 @@ Conventions shared by all templates:
 
 - Triggers: `push` on every branch but not on tags, doc only changes
   ignored, `workflow_dispatch` always (so the dispatch tool works), weekly
-  `schedule` only where runs are free.
+  `schedule` only where runs are free. `pull_request` in the public
+  templates only: a pull request from a fork runs the full CI, once
+  approved for a first-time contributor (a private repository would pay
+  twice for a pull request from one of its branches).
 - `@v1`: the moving tag of ci.dart. Pin `@v1.0.7` instead when a repository
   must not follow.
 - The reusable jobs workflows own the per job `timeout-minutes` (input,

@@ -6,6 +6,7 @@ on:
   push:
     branches: ['**'] # Not on tag pushes
     paths-ignore: ['**.md'] # Not on doc only changes
+  pull_request: # Forks too: a first-time contributor's run waits for an approval
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * 0'  # every sunday at midnight

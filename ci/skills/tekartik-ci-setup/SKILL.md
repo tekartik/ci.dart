@@ -90,7 +90,9 @@ under `tekartik/ci.dart/.github/`, which this skill also covers.
   (one job per step: pub get, analyze, format, test, build) by the moving
   `@v1` tag. Their triggers: `push` with `branches: ['**']` (not on tag
   pushes) and `paths-ignore: ['**.md']` (not on doc only changes),
-  `workflow_dispatch`, a weekly `schedule` for public repositories. See the
+  `workflow_dispatch`, a weekly `schedule` and `pull_request` (forks
+  included, a first-time contributor's run waits for an approval) for
+  public repositories. See the
   repository README for the full list.
 * `run_ci_flutter_jobs.yml` takes a `tekartik-ci-setup` input: space
   separated setup executables (`setup_gtk3lib`, `setup_sqlite3lib`...) run
@@ -174,6 +176,7 @@ on:
   push:
     branches: ['**'] # Not on tag pushes
     paths-ignore: ['**.md'] # Not on doc only changes
+  pull_request: # Forks too: a first-time contributor's run waits for an approval
   workflow_dispatch:
   schedule:
     - cron: '0 0 * * 0'  # every sunday at midnight

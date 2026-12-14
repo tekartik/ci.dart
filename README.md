@@ -22,7 +22,9 @@ holding one (its dart members included, a workspace has a single
 resolution), is skipped there, only analyzed by the flutter analyze
 workflow; a repository with flutter packages to test takes the flutter pair
 below. Triggers: a push on any branch (not on
-tags, not on doc only changes), `workflow_dispatch`, every sunday. The
+tags, not on doc only changes), a pull request (from a fork too: the run of
+a first-time contributor waits for an approval in the pull request),
+`workflow_dispatch`, every sunday. The
 reusable workflows own the per job timeout (30 minutes) and a concurrency
 group cancelling an older run of the same ref.
 
@@ -92,7 +94,8 @@ build: [`run_ci_flutter_jobs.yml`](.github/workflows/run_ci_flutter_jobs.yml)),
 GTK 3 installed before the tests (`tekartik-ci-setup: setup_gtk3lib`, for
 the native build hooks of `window_manager` >= 0.6.0 and
 `super_native_extensions`), a push on any branch, `workflow_dispatch`, and a
-monthly schedule (day 28) instead of a weekly one. No beta, no windows nor
+monthly schedule (day 28) instead of a weekly one, no pull request trigger
+(a pull request from a branch would run it twice). No beta, no windows nor
 macos, no downgrade analyze: every minute of a private repository is billed
 (a job is rounded up to the minute, windows counts about 2x, macos about
 10x). While the private Actions credit is out, comment its `push` trigger and
