@@ -46,6 +46,11 @@ Notes when migrating from the action based workflows below:
   meanwhile to a git dependency is not picked up, re-run all jobs instead.
 - `@v1` follows the releases of ci.dart (see [Releasing](#releasing)), pin a
   version tag (`@v1.0.9`) to stay on one.
+- An older workflow that ran a list of packages (a
+  `repo_support/tool/run_ci.dart`): `run_ci --print-path --recursive` shows
+  the packages the new workflows will cover, examples included.
+- A repository ignoring its dot folders (a `.*` rule in `.gitignore`):
+  `git add -f .github/workflows`.
 
 The other templates (private repositories, small experiments) are in
 [doc/workflow_templates.md](doc/workflow_templates.md).
@@ -100,6 +105,15 @@ macos, no downgrade analyze: every minute of a private repository is billed
 (a job is rounded up to the minute, windows counts about 2x, macos about
 10x). While the private Actions credit is out, comment its `push` trigger and
 run it by hand (`workflow_dispatch`).
+
+A git dependency on another private repository needs a key: the calling job
+passes `secrets: SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}`
+(`run_ci_flutter_jobs.yml` loads it in an ssh-agent in every job). The older
+`run_ci.yml` had its own `webfactory/ssh-agent` step, so a repository moving
+to the jobs workflows without it fails its pub get with `Permission denied
+(publickey)`. A reusable workflow kept in a private repository could only be
+called by repositories of the same owner (with *Settings › Actions ›
+Access* allowing it), hence these public ones.
 
 ## Reusable CI Actions
 

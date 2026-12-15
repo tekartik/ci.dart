@@ -15,7 +15,16 @@
 #
 # The pub get job saves its result (pub cache, .dart_tool, pubspec.lock) in a
 # cache scoped to the current run, the other jobs restore it (running pub get
-# again if the cache entry was evicted) and run with --no-pub-get.
+# again if the cache entry was evicted) and run with --no-pub-get. The pub get
+# job never restores anything: an older pubspec.lock would pin old versions
+# on a scheduled run. Not artifacts: a pub cache can weigh hundreds of MB per
+# os/sdk, against the artifact quota of private repositories.
+#
+# `dart run <package>:<exe>@` (dev_build's run_ci, without adding it) is not
+# in Dart 3.10 (it is in 3.12): the sdk input cannot go that low.
+#
+# timeout-minutes and concurrency are here, not in the composite actions:
+# a composite action cannot set either (actions/runner#1979).
 #
 # Dart only (no flutter sdk): run_ci runs with --skip-flutter (dev_build
 # 1.2.3), the flutter packages and every package of a pub workspace holding
